@@ -12,23 +12,23 @@ from utils import story, visualize, win, utils
 
 logger = utils.set_logger()
 
-acttime = 202507
-actname = "镜中集"
-actid_pred = 'act19mini'
-acttype = "act_om"  # main, act_ss, act_om
-memory_list = ['嵯峨', '莱伊', '录武官', '锡人']
+acttime = 202612
+actname = "星星不愿入睡"
+actid_pred = 'act56side'
+acttype = 'act_ss'  # main, act_ss, act_om
+memory_list = ['掠风', '晓歌', '青枳', '初旬']
 
-log_qq = True
+log_qq = False
 
-king = '14_慈悲灯塔'
+king = '时间啊，向前！'
 limit_hour = 7 # 最长执行时间(h)
 internal_minute = 15 # 每次执行间隔(min)
 wait_start_hour = 0 # 执行开始前等待时间(h)
 
-# git_repo_dir = '../ArknightsGameData'
-# home_dir = '../ArknightsGameData/zh_CN'
-git_repo_dir = '../ArknightsGameResource'
-home_dir = '../ArknightsGameResource'
+git_repo_dir = '../ArknightsGameData'
+home_dir = '../ArknightsGameData/zh_CN'
+# git_repo_dir = '../ArknightsGameResource'
+# home_dir = '../ArknightsGameResource'
 
 #####################################################
 
@@ -90,9 +90,8 @@ try:
             save_dir = f"./story/activities/{actname}"
             story_count = len(file_list)
             for f in file_list:
-                if 'entry' in f:
+                if 'entry' in f or 'guide' in f:
                     story_count -= 1
-                    break
             if len(file_list) == 0:
                 logger.warning(f"未找到活动文件 {actname} / {code}")
                 if log_qq:

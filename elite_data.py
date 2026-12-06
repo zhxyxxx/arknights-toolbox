@@ -1,15 +1,6 @@
 import json
 import csv
 
-anni = 6.5
-pre_anni = anni - 0.5
-
-def anni_to_file(anni):
-    if anni * 10 % 10 == 0:
-        return anni
-    else:
-        return anni * 10
-
 char_file = '../ArknightsGameData/zh_CN/gamedata/excel/character_table.json'
 char_list = [['char', 'star', 'item1', 'num1', 'item2', 'num2', 'item3', 'num3', 'item4', 'num4', 'time']]
 
@@ -21,7 +12,7 @@ for k, v in item_dic.items():
     item_id2name[k] = v['name']
 
 prev_char = []
-with open(f"./data/elite_data/elite_data_{anni_to_file(pre_anni)}.csv", encoding="utf-8") as f:
+with open(f"./data/elite_data/elite_data.csv", encoding="utf-8") as f:
     reader = csv.reader(f)
     for row in reader:
         if row[0] == 'char':
@@ -63,6 +54,7 @@ for k,v in char_dic.items():
 
 # print(char_list)
 
-with open(f"./data/elite_data/elite_data_{anni_to_file(anni)}.csv", mode="w", encoding="utf-8", newline="") as out:
+with open(f"./data/elite_data/elite_data.csv", mode="w", encoding="utf-8", newline="") as out:
     writer = csv.writer(out)
     writer.writerows(char_list)
+    print(f'Written to ./data/elite_data/elite_data.csv')

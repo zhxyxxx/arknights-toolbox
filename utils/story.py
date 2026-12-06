@@ -144,7 +144,8 @@ def find_str(dir, query):
             lines = f.readlines()
 
         for l in lines:
-            if re.search(rf'^\[{query}.*\]', l):
+            # if re.search(rf'^\[{query}.*\]', l):
+            if re.search(rf'.*{query}.*', l):
                 lst.append((l, file))
 
     return lst
